@@ -1,6 +1,9 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ==============================================================================
+# .gitignore — Toko Komputer Banyuwangi (Next.js 16 + Supabase + Cloudinary)
+# Standar DevSecOps: Proteksi Secrets, Cache Build, Dependensi & File OS
+# ==============================================================================
 
-# dependencies
+# 1. Dependensi & Package Manager
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +13,57 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# 2. Next.js 16, Turbopack & Build Outputs
 /.next/
 /out/
-
-# production
 /build
+/dist
+.turbo/
+next-env.d.ts
+*.tsbuildinfo
 
-# misc
-.DS_Store
-*.pem
+# 3. Secrets & Environment Variables (WAJIB DIABAIKAN)
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
 
-# debug
+# 4. Supabase Local & CLI Artifacts
+supabase/.temp/
+supabase/.branches/
+.supabase/
+
+# 5. Vercel Local Config
+.vercel
+
+# 6. Testing & Coverage
+/coverage
+
+# 7. Debug & Error Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 .pnpm-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
+# 8. Private Keys & Certificates
+*.pem
+*.key
+*.cert
+*.p12
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# 9. OS & Editor Temporary Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/

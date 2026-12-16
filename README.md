@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Toko Komputer Banyuwangi
 
-## Getting Started
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Cloudinary](https://img.shields.io/badge/Cloudinary-CDN-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-Edge-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-First, run the development server:
+Platform website e-commerce penjualan komponen dan sparepart komputer **Toko Komputer Banyuwangi** berbasis arsitektur **Full-Stack Serverless**. Seluruh data produk, kategori, pesanan, dan pengguna dikelola secara dinamis melalui database cloud PostgreSQL.
 
+---
+
+## Arsitektur 4 Pilar Serverless
+
+| Pilar | Teknologi | Peran dalam Proyek |
+| :--- | :--- | :--- |
+| **1. Frontend & Full-Stack Framework** | **Next.js 16 (App Router)** | Rendering halaman e-commerce (SSR/RSC), API Routes/Server Actions, routing katalog produk, keranjang, dan dashboard admin. |
+| **2. Database & Autentikasi** | **Supabase Cloud PostgreSQL** | Penyimpanan data relasional (produk, kategori, pesanan, item pesanan, pengguna), Row Level Security (RLS), serta autentikasi login & register. |
+| **3. Media & Asset CDN** | **Cloudinary CDN** | Unggah, optimasi otomatis, dan distribusi cepat gambar produk sparepart komputer & banner toko. |
+| **4. Hosting & Edge Network** | **Vercel Edge** | Deployment CI/CD otomatis, Serverless Functions, dan distribusi konten berkecepatan tinggi. |
+
+---
+
+## Fitur Utama
+
+- **Katalog Produk Sparepart Komputer**: Pencarian, filter kategori (Processor, Motherboard, RAM, SSD, VGA, PSU, Casing, dll.), dan pengurutan harga.
+- **Detail Produk Lengkap**: Menampilkan gambar produk resolusi tinggi, harga, stok real-time, dan spesifikasi teknis komponen.
+- **Keranjang Belanja & Pembelian**: Tambah/ubah jumlah item di keranjang dan proses checkout pesanan.
+- **Autentikasi Pengguna**: Registrasi dan login pelanggan maupun admin berbasis Supabase Auth.
+- **Dashboard Admin Dinamis**: Pengelolaan CRUD produk, kategori, manajemen status pesanan, dan data pengguna langsung terhubung ke Supabase.
+
+---
+
+## Panduan Setup Lokal
+
+### 1. Prasyarat
+- Node.js versi **20.x** atau lebih baru
+- npm / pnpm
+- Akun **Supabase** dan **Cloudinary**
+
+### 2. Clone Repositori & Instal Dependensi
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <url-repositori-anda>
+cd toko-komputer-banyuwangi
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Konfigurasi Variabel Lingkungan
+Salin template `.env.example` menjadi `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# macOS / Linux / Git Bash
+cp .env.example .env.local
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Windows PowerShell
+Copy-Item .env.example .env.local
+```
 
-## Learn More
+Buka `.env.local` dan lengkapi seluruh kredensial Supabase dan Cloudinary Anda.
 
-To learn more about Next.js, take a look at the following resources:
+> **Keamanan DevSecOps**: Jangan pernah meng-commit `.env` atau `.env.local` ke Git. Pastikan hanya `.env.example` (tanpa nilai rahasia) yang masuk ke repositori.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Jalankan Server Pengembangan
+```bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Akses aplikasi di [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Aturan 4 Langkah Git Branch
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Untuk menjaga kebersihan histori kode dan keamanan deployment pada repositori publik, ikuti alur kerja 4 langkah berikut:
+
+1. **Buat Branch Fitur Baru dari `main`**
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b feat/nama-fitur
+   ```
+2. **Lakukan Perubahan & Commit Secara Terstruktur**
+   ```bash
+   git status
+   git add .
+   git commit -m "feat: deskripsi singkat perubahan"
+   ```
+3. **Push Branch ke Remote Repository**
+   ```bash
+   git push -u origin feat/nama-fitur
+   ```
+4. **Buat Pull Request (PR) & Review Sebelum Merge**
+   - Buka Pull Request di GitHub dari `feat/nama-fitur` menuju `main`.
+   - Pastikan tidak ada kredensial/secrets yang ikut ter-commit dan build Vercel Preview berhasil sebelum melakukan **Merge**.
